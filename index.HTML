@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<script src="https://pl28375660.effectivegatecpm.com/e3/8c/7f/e38c7f79b7aaf6dd463a0701c3924aaa.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            /* Click anywhere to unmute behavior */
+            cursor: pointer;
+        }
+
+        .main-container {
+            max-width: 500px;
+            margin: auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .greeting-text {
+            margin-top: 10px;
+            animation: zoomIn 1s ease-in-out;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            margin: 5px 0;
+            background: linear-gradient(to right, #ff0000, #fffb00, #48ff00, #002bff, #7a00ff, #ff0000);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 5s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .from-name {
+            font-size: 1.8rem;
+            color: #00ffcc;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        .video-box {
+            width: 100%;
+            border: 3px solid #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            margin: 15px 0;
+            background: #111;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .creation-area {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 90%;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        #unmute-hint {
+            font-size: 12px;
+            color: #ffd700;
+            margin-bottom: 5px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="unmuteVideo()">
+
+    <div class="main-container">
+        
+        <div class="greeting-text">
+            <div class="from-name" id="senderNameDisplay">Aapka Dost</div>
+            <p style="margin:0; font-size: 13px; color: #ccc;">Ki taraf se...</p>
+            <h1>Happy New Year</h1>
+        </div>
+
+        <p id="unmute-hint">🔊 Screen par kahin bhi touch karein sound ke liye</p>
+
+        <div class="video-box">
+            <!-- Autoplay, Loop, Muted and Playsinline for absolute auto-start -->
+            <video id="myVideo" autoplay loop playsinline muted>
+                <source src="abcd.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="creation-area">
+            <input type="text" id="userName" placeholder="Apna naam yahan likhein..." required>
+            <br>
+            <button onclick="generateAndShare()" class="share-btn">Sabko Bhejein (All Apps)</button>
+        </div>
+
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+
+        // URL se naam nikalna
+        function getNameFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('n');
+        }
+
+        // Page load par naam set karna aur video play karna
+        window.onload = function() {
+            const name = getNameFromURL();
+            if (name) {
+                document.getElementById('senderNameDisplay').innerText = decodeURIComponent(name);
+            }
+            
+            // Force play (muted)
+            video.play();
+        };
+
+        // Video ko unmute karne ka function (First click par)
+        function unmuteVideo() {
+            if (video.muted) {
+                video.muted = false;
+                document.getElementById('unmute-hint').style.display = 'none';
+            }
+        }
+
+        // Share functionality
+        async function generateAndShare() {
+            const nameInput = document.getElementById('userName').value;
+            
+            if (nameInput.trim() === "") {
+                alert("Pehle apna naam likhein!");
+                return;
+            }
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const finalLink = baseUrl + "?n=" + encodeURIComponent(nameInput);
+            
+            const shareData = {
+                title: 'Happy New Year',
+                text: '🎁 ' + nameInput + ' ne aapko kuch bheja hai, click karke dekhein! 👇',
+                url: finalLink
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.log('Share cancel ho gaya');
+                }
+            } else {
+                // Desktop ke liye WhatsApp direct
+                const waLink = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text + "\n" + finalLink);
+                window.open(waLink, '_blank');
+            }
+        }
+    </script>
+
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : '412af9c3e7287e8f9fbebdcae5c76c4e',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/412af9c3e7287e8f9fbebdcae5c76c4e/invoke.js"></script>
